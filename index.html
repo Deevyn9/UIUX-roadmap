@@ -3,811 +3,951 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>UI/UX Roadmap to Top 1%</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <title>UI/UX Mastery Roadmap - Progress Tracker</title>
     <style>
-      :root {
-        --black: #0a0a0a;
-        --off-white: #f0ede6;
-        --cream: #e8e3d9;
-        --accent: #ff4d1c;
-        --accent2: #1c6eff;
-        --muted: #9a9285;
-        --border: rgba(255, 255, 255, 0.08);
-      }
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
+      * {
         margin: 0;
         padding: 0;
+        box-sizing: border-box;
       }
 
       body {
-        background: var(--black);
-        color: var(--off-white);
-        font-family: "DM Sans", sans-serif;
-        font-weight: 300;
-        line-height: 1.7;
-        overflow-x: hidden;
-      }
-
-      /* NOISE OVERLAY */
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-        pointer-events: none;
-        z-index: 999;
-        opacity: 0.4;
-      }
-
-      .hero {
+        background: #0a0e27;
+        color: #e0e0e0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        padding: 40px 20px;
         min-height: 100vh;
-        display: grid;
-        place-items: center;
-        padding: 60px 40px;
-        position: relative;
-        background: radial-gradient(
-          ellipse 60% 60% at 50% 30%,
-          #1a0f0a 0%,
-          var(--black) 100%
-        );
       }
 
-      .hero-inner {
-        max-width: 900px;
-        width: 100%;
-      }
-
-      .label {
-        font-family: "DM Mono", monospace;
-        font-size: 11px;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 20px;
-        display: block;
-      }
-
-      h1 {
-        font-family: "Bebas Neue", sans-serif;
-        font-size: clamp(72px, 12vw, 160px);
-        line-height: 0.9;
-        letter-spacing: -0.01em;
-        color: var(--off-white);
-        margin-bottom: 30px;
-      }
-
-      h1 span {
-        color: var(--accent);
-        display: block;
-      }
-
-      .hero-sub {
-        font-size: 16px;
-        color: var(--muted);
-        max-width: 480px;
-        border-left: 2px solid var(--accent);
-        padding-left: 20px;
-      }
-
-      .scroll-hint {
-        position: absolute;
-        bottom: 40px;
-        left: 50%;
-        transform: translateX(-50%);
-        font-family: "DM Mono", monospace;
-        font-size: 10px;
-        letter-spacing: 0.15em;
-        color: var(--muted);
-        animation: pulse 2s infinite;
-      }
-
-      @keyframes pulse {
-        0%,
-        100% {
-          opacity: 0.4;
-        }
-        50% {
-          opacity: 1;
-        }
-      }
-
-      /* MAIN CONTENT */
       .container {
-        max-width: 960px;
+        max-width: 1200px;
         margin: 0 auto;
-        padding: 0 40px 120px;
+      }
+
+      .header {
+        margin-bottom: 40px;
+      }
+
+      .title {
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        background: linear-gradient(135deg, #ff4d1c, #1c6eff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .subtitle {
+        font-size: 14px;
+        color: #a0a0a0;
+        margin-bottom: 24px;
+      }
+
+      /* Progress Bar */
+      .progress-section {
+        margin-bottom: 32px;
+      }
+
+      .progress-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        font-size: 13px;
+      }
+
+      .progress-count {
+        color: #7c8ca3;
+      }
+
+      .progress-percent {
+        font-weight: 600;
+        color: #ff4d1c;
+      }
+
+      .progress-bar-container {
+        width: 100%;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, #ff4d1c, #1c6eff);
+        border-radius: 3px;
+        transition: width 0.3s ease;
+        width: 4%;
+      }
+
+      /* Phases */
+      .phases {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
       }
 
       .phase {
-        margin-bottom: 80px;
-        opacity: 0;
-        transform: translateY(30px);
-        animation: fadeUp 0.6s ease forwards;
-      }
-      .phase:nth-child(1) {
-        animation-delay: 0.1s;
-      }
-      .phase:nth-child(2) {
-        animation-delay: 0.2s;
-      }
-      .phase:nth-child(3) {
-        animation-delay: 0.3s;
-      }
-      .phase:nth-child(4) {
-        animation-delay: 0.4s;
-      }
-      .phase:nth-child(5) {
-        animation-delay: 0.5s;
-      }
-      .phase:nth-child(6) {
-        animation-delay: 0.6s;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.02);
+        transition: all 0.2s ease;
       }
 
-      @keyframes fadeUp {
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+      .phase:hover {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(255, 255, 255, 0.12);
       }
 
       .phase-header {
-        display: flex;
-        align-items: baseline;
-        gap: 20px;
-        margin-bottom: 32px;
-        padding-bottom: 16px;
-        border-bottom: 1px solid rgba(240, 237, 230, 0.1);
-      }
-
-      .phase-num {
-        font-family: "Bebas Neue", sans-serif;
-        font-size: 80px;
-        line-height: 1;
-        color: var(--accent);
-        opacity: 0.3;
-        flex-shrink: 0;
-      }
-
-      .phase-meta {
-        flex: 1;
-      }
-
-      .phase-title {
-        font-family: "Bebas Neue", sans-serif;
-        font-size: 36px;
-        letter-spacing: 0.04em;
-        color: var(--off-white);
-        line-height: 1;
-        margin-bottom: 6px;
-      }
-
-      .phase-duration {
-        font-family: "DM Mono", monospace;
-        font-size: 11px;
-        letter-spacing: 0.12em;
-        color: var(--accent2);
-        text-transform: uppercase;
-      }
-
-      .cards-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 16px;
-      }
-
-      .card {
-        background: rgba(240, 237, 230, 0.04);
-        border: 1px solid rgba(240, 237, 230, 0.08);
-        border-radius: 4px;
         padding: 24px;
-        transition:
-          background 0.2s,
-          border-color 0.2s,
-          transform 0.2s;
-        cursor: default;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        transition: background 0.2s ease;
       }
 
-      .card:hover {
-        background: rgba(240, 237, 230, 0.07);
-        border-color: rgba(255, 77, 28, 0.3);
-        transform: translateY(-2px);
+      .phase-header:hover {
+        background: rgba(255, 255, 255, 0.03);
       }
 
-      .card-icon {
-        font-size: 24px;
-        margin-bottom: 12px;
-        display: block;
+      .phase-header.collapsed {
+        border-bottom: none;
       }
 
-      .card-title {
-        font-size: 13px;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--off-white);
-        margin-bottom: 10px;
-      }
-
-      .card p {
-        font-size: 13.5px;
-        color: var(--muted);
-        line-height: 1.65;
-      }
-
-      .card .tag {
-        display: inline-block;
-        margin-top: 12px;
-        font-family: "DM Mono", monospace;
-        font-size: 10px;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--accent);
-        border: 1px solid rgba(255, 77, 28, 0.3);
-        border-radius: 2px;
-        padding: 3px 8px;
-      }
-
-      /* SECTION DIVIDER */
-      .section-divider {
+      .phase-title-wrapper {
         display: flex;
         align-items: center;
-        gap: 20px;
-        margin: 80px 0 60px;
-      }
-      .section-divider::before,
-      .section-divider::after {
-        content: "";
+        gap: 16px;
         flex: 1;
-        height: 1px;
-        background: rgba(240, 237, 230, 0.1);
       }
-      .section-divider span {
-        font-family: "DM Mono", monospace;
-        font-size: 10px;
-        letter-spacing: 0.2em;
+
+      .phase-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
         text-transform: uppercase;
-        color: var(--muted);
+        background: rgba(255, 77, 28, 0.2);
+        color: #ff9d7b;
+        padding: 4px 10px;
+        border-radius: 4px;
+        border: 1px solid rgba(255, 77, 28, 0.3);
         white-space: nowrap;
       }
 
-      /* SOCIAL SECTION */
-      .social-section h2 {
-        font-family: "Bebas Neue", sans-serif;
-        font-size: clamp(42px, 6vw, 80px);
-        line-height: 0.95;
-        margin-bottom: 12px;
-        color: var(--off-white);
-      }
-      .social-section h2 em {
-        font-style: normal;
-        color: var(--accent2);
-      }
-
-      .social-intro {
-        font-size: 15px;
-        color: var(--muted);
-        max-width: 560px;
-        margin-bottom: 48px;
-        border-left: 2px solid var(--accent2);
-        padding-left: 20px;
-      }
-
-      .social-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 2px;
-      }
-
-      .social-card {
-        background: rgba(240, 237, 230, 0.03);
-        border: 1px solid rgba(240, 237, 230, 0.06);
-        padding: 28px;
-        transition: all 0.2s;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .social-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 3px;
-        height: 100%;
-        background: var(--accent2);
-        transform: scaleY(0);
-        transform-origin: bottom;
-        transition: transform 0.3s ease;
-      }
-
-      .social-card:hover::before {
-        transform: scaleY(1);
-      }
-      .social-card:hover {
-        background: rgba(28, 110, 255, 0.05);
-      }
-
-      .social-num {
-        font-family: "Bebas Neue", sans-serif;
-        font-size: 48px;
-        line-height: 1;
-        color: rgba(240, 237, 230, 0.08);
-        position: absolute;
-        top: 20px;
-        right: 24px;
-      }
-
-      .social-card-title {
-        font-size: 13px;
+      .phase-name {
+        font-size: 18px;
         font-weight: 600;
-        letter-spacing: 0.06em;
+        color: #fff;
+      }
+
+      .phase-stats {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-left: auto;
+      }
+
+      .phase-stat {
+        font-size: 12px;
+        color: #7c8ca3;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .phase-stat.done {
+        color: #10b981;
+      }
+
+      .phase-stat.in-progress {
+        color: #f59e0b;
+      }
+
+      .phase-stat.todo {
+        color: #6b7280;
+      }
+
+      .toggle-icon {
+        font-size: 12px;
+        color: #7c8ca3;
+        transition: transform 0.2s ease;
+      }
+
+      .phase.collapsed .toggle-icon {
+        transform: rotate(-90deg);
+      }
+
+      .phase-content {
+        max-height: 2000px;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+
+      .phase.collapsed .phase-content {
+        max-height: 0;
+      }
+
+      .topics-grid {
+        padding: 24px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 16px;
+      }
+
+      .topic-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 8px;
+        padding: 16px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .topic-card:hover {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(255, 255, 255, 0.15);
+        transform: translateY(-2px);
+      }
+
+      .topic-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .topic-icon {
+        font-size: 18px;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .topic-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #fff;
+        flex: 1;
+      }
+
+      .status-badge {
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
         text-transform: uppercase;
-        color: var(--accent2);
-        margin-bottom: 12px;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
 
-      .social-card p {
-        font-size: 13.5px;
-        color: var(--muted);
-        line-height: 1.65;
+      .status-badge.done {
+        background: rgba(16, 185, 129, 0.15);
+        color: #10b981;
+        border: 1px solid rgba(16, 185, 129, 0.3);
       }
 
-      /* TOOLS */
-      .tools-row {
+      .status-badge.in-progress {
+        background: rgba(245, 158, 11, 0.15);
+        color: #f59e0b;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+      }
+
+      .status-badge.todo {
+        background: rgba(107, 114, 128, 0.15);
+        color: #9ca3af;
+        border: 1px solid rgba(107, 114, 128, 0.3);
+      }
+
+      .topic-description {
+        font-size: 12px;
+        color: #7c8ca3;
+        line-height: 1.5;
+      }
+
+      .topic-tags {
         display: flex;
         flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 48px;
+        gap: 6px;
       }
 
-      .tool-pill {
-        background: rgba(240, 237, 230, 0.05);
-        border: 1px solid rgba(240, 237, 230, 0.12);
-        border-radius: 2px;
+      .tag {
+        font-size: 10px;
+        padding: 3px 6px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 3px;
+        color: #7c8ca3;
+      }
+
+      /* Controls */
+      .controls {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 24px;
+        margin-top: -16px;
+      }
+
+      .btn {
         padding: 8px 16px;
-        font-family: "DM Mono", monospace;
-        font-size: 11px;
-        letter-spacing: 0.08em;
-        color: var(--muted);
-        transition: all 0.2s;
-      }
-      .tool-pill:hover {
-        border-color: var(--accent);
-        color: var(--off-white);
-      }
-      .tool-pill .dot {
-        color: var(--accent);
-        margin-right: 6px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.05);
+        color: #e0e0e0;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
       }
 
-      /* TOP 1% BOX */
-      .elite-box {
-        margin: 80px 0;
-        background: linear-gradient(
-          135deg,
-          rgba(255, 77, 28, 0.08) 0%,
-          rgba(28, 110, 255, 0.08) 100%
-        );
-        border: 1px solid rgba(255, 77, 28, 0.2);
-        border-radius: 4px;
-        padding: 48px;
-        position: relative;
-        overflow: hidden;
-      }
-      .elite-box::after {
-        content: "TOP 1%";
-        position: absolute;
-        bottom: -10px;
-        right: 20px;
-        font-family: "Bebas Neue", sans-serif;
-        font-size: 120px;
-        color: rgba(255, 77, 28, 0.05);
-        pointer-events: none;
-        line-height: 1;
-      }
-      .elite-box h3 {
-        font-family: "Bebas Neue", sans-serif;
-        font-size: 32px;
-        color: var(--accent);
-        margin-bottom: 20px;
-        letter-spacing: 0.04em;
-      }
-      .elite-list {
-        list-style: none;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 14px;
-      }
-      .elite-list li {
-        font-size: 13.5px;
-        color: var(--muted);
-        padding-left: 18px;
-        position: relative;
-      }
-      .elite-list li::before {
-        content: "→";
-        position: absolute;
-        left: 0;
-        color: var(--accent);
+      .btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.15);
       }
 
-      footer {
-        text-align: center;
-        padding: 60px 40px;
-        border-top: 1px solid rgba(240, 237, 230, 0.06);
-        font-family: "DM Mono", monospace;
-        font-size: 11px;
-        letter-spacing: 0.1em;
-        color: rgba(154, 146, 133, 0.4);
-        text-transform: uppercase;
+      .btn.reset {
+        background: rgba(239, 68, 68, 0.1);
+        border-color: rgba(239, 68, 68, 0.2);
+        color: #fca5a5;
+      }
+
+      .btn.reset:hover {
+        background: rgba(239, 68, 68, 0.15);
+      }
+
+      @media (max-width: 768px) {
+        .title {
+          font-size: 28px;
+        }
+
+        .topics-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .phase-stats {
+          gap: 12px;
+        }
+
+        .phase-stat {
+          font-size: 11px;
+        }
       }
     </style>
   </head>
   <body>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-inner">
-        <span class="label">// Complete Beginner → Top 1% Roadmap</span>
-        <h1>UI/UX<span>MASTERY</span></h1>
-        <p class="hero-sub">
-          A no-fluff, sequential guide to becoming an elite designer — from zero
-          to industry-leading in 12–18 months.
-        </p>
-      </div>
-      <div class="scroll-hint">↓ scroll to begin</div>
-    </section>
-
-    <!-- PHASES -->
     <div class="container">
-      <!-- PHASE 1 -->
-      <div class="phase">
-        <div class="phase-header">
-          <span class="phase-num">01</span>
-          <div class="phase-meta">
-            <div class="phase-title">Foundation: Learn to See</div>
-            <div class="phase-duration">Months 1–2</div>
-          </div>
-        </div>
-        <div class="cards-grid">
-          <div class="card">
-            <span class="card-icon">🎨</span>
-            <div class="card-title">Design Principles</div>
-            <p>
-              Master the fundamentals: visual hierarchy, contrast, alignment,
-              proximity, repetition. Study Gestalt theory. These are your
-              forever tools.
-            </p>
-            <span class="tag">Non-negotiable</span>
-          </div>
-          <div class="card">
-            <span class="card-icon">🔤</span>
-            <div class="card-title">Typography & Color</div>
-            <p>
-              Learn font pairing, type scales, and leading. Understand color
-              theory — HSL, contrast ratios (WCAG), and emotional associations.
-            </p>
-            <span class="tag">Core skill</span>
-          </div>
-          <div class="card">
-            <span class="card-icon">📐</span>
-            <div class="card-title">Grids & Spacing</div>
-            <p>
-              Study 8pt grid systems, auto-layout in Figma, padding logic.
-              Consistent spacing is what separates amateurs from pros.
-            </p>
-            <span class="tag">Core skill</span>
-          </div>
+      <div class="header">
+        <div class="title">UI/UX Mastery Roadmap</div>
+        <div class="subtitle">
+          12-18 months to become a Top 1% Product Designer — track your progress
         </div>
       </div>
 
-      <!-- PHASE 2 -->
-      <div class="phase">
-        <div class="phase-header">
-          <span class="phase-num">02</span>
-          <div class="phase-meta">
-            <div class="phase-title">Figma: Become Dangerous</div>
-            <div class="phase-duration">Months 2–3</div>
-          </div>
+      <div class="controls">
+        <button class="btn reset" onclick="resetProgress()">
+          Reset Progress
+        </button>
+        <button class="btn" onclick="expandAll()">Expand All</button>
+        <button class="btn" onclick="collapseAll()">Collapse All</button>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-info">
+          <span class="progress-count"
+            ><span id="completed">0</span> of <span id="total">0</span> topics
+            completed</span
+          >
+          <span class="progress-percent"><span id="percentage">0</span>%</span>
         </div>
-        <div class="cards-grid">
-          <div class="card">
-            <span class="card-icon">⚡</span>
-            <div class="card-title">Figma Fluency</div>
-            <p>
-              Auto-layout, components, variants, styles, and prototyping. Be
-              fast — speed shows mastery. Learn keyboard shortcuts cold.
-            </p>
-            <span class="tag">Tool</span>
-          </div>
-          <div class="card">
-            <span class="card-icon">🧱</span>
-            <div class="card-title">Design Systems</div>
-            <p>
-              Build your own component library from scratch. Learn tokens,
-              atomic design, and how to think in reusable, scalable parts.
-            </p>
-            <span class="tag">Advanced</span>
-          </div>
-          <div class="card">
-            <span class="card-icon">📱</span>
-            <div class="card-title">Redesign 10 Real Apps</div>
-            <p>
-              Pick apps you use daily and redesign specific screens. This is how
-              you build speed and taste simultaneously. Ship publicly.
-            </p>
-            <span class="tag">Practice</span>
-          </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progressBar"></div>
         </div>
       </div>
 
-      <!-- PHASE 3 -->
-      <div class="phase">
-        <div class="phase-header">
-          <span class="phase-num">03</span>
-          <div class="phase-meta">
-            <div class="phase-title">UX: Design for Humans</div>
-            <div class="phase-duration">Months 3–5</div>
-          </div>
-        </div>
-        <div class="cards-grid">
-          <div class="card">
-            <span class="card-icon">🧭</span>
-            <div class="card-title">User Research Basics</div>
-            <p>
-              Learn user interviews, surveys, and how to synthesize insights.
-              The best UI designers understand why users do things, not just
-              what they do.
-            </p>
-            <span class="tag">UX core</span>
-          </div>
-          <div class="card">
-            <span class="card-icon">🗺️</span>
-            <div class="card-title">Information Architecture</div>
-            <p>
-              Sitemaps, user flows, task analysis. Learn to map out full product
-              experiences before touching pixels.
-            </p>
-            <span class="tag">UX core</span>
-          </div>
-          <div class="card">
-            <span class="card-icon">🧪</span>
-            <div class="card-title">Usability Testing</div>
-            <p>
-              Run guerrilla tests, record sessions with Maze or Lyssna, and
-              learn how to iterate on findings. Real validation over
-              assumptions.
-            </p>
-            <span class="tag">UX core</span>
-          </div>
-          <div class="card">
-            <span class="card-icon">📊</span>
-            <div class="card-title">Jobs-to-be-Done</div>
-            <p>
-              Study the JTBD framework. Understand that people hire products to
-              do jobs — this shifts how you think about features entirely.
-            </p>
-            <span class="tag">Mindset</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- PHASE 4 -->
-      <div class="phase">
-        <div class="phase-header">
-          <span class="phase-num">04</span>
-          <div class="phase-meta">
-            <div class="phase-title">Build Real Portfolio Work</div>
-            <div class="phase-duration">Months 5–8</div>
-          </div>
-        </div>
-        <div class="cards-grid">
-          <div class="card">
-            <span class="card-icon">🏗️</span>
-            <div class="card-title">3 Case Studies</div>
-            <p>
-              Not just pretty screens. Document: the problem, your research,
-              your process, decisions made, and measurable outcomes. This is
-              what gets you hired.
-            </p>
-            <span class="tag">Portfolio</span>
-          </div>
-          <div class="card">
-            <span class="card-icon">🤝</span>
-            <div class="card-title">Work on Real Products</div>
-            <p>
-              Volunteer for non-profits, join early-stage startups at reduced
-              pay, or find freelance gigs. Real constraints make you better than
-              fake projects.
-            </p>
-            <span class="tag">Experience</span>
-          </div>
-          <div class="card">
-            <span class="card-icon">🌐</span>
-            <div class="card-title">Personal Portfolio Site</div>
-            <p>
-              Build on Framer or Webflow — not just a Behance link. Your
-              portfolio is itself a design project. Make it reflect your
-              aesthetic sensibility.
-            </p>
-            <span class="tag">Branding</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- PHASE 5 -->
-      <div class="phase">
-        <div class="phase-header">
-          <span class="phase-num">05</span>
-          <div class="phase-meta">
-            <div class="phase-title">Go Deep: Specialization</div>
-            <div class="phase-duration">Months 8–12</div>
-          </div>
-        </div>
-        <div class="cards-grid">
-          <div class="card">
-            <span class="card-icon">🎬</span>
-            <div class="card-title">Motion & Interaction</div>
-            <p>
-              Learn Principle or Framer for micro-interactions. Animation
-              transforms good interfaces into memorable ones. Most designers
-              skip this — you won't.
-            </p>
-            <span class="tag">Differentiator</span>
-          </div>
-          <div class="card">
-            <span class="card-icon">💻</span>
-            <div class="card-title">Basic Front-End Literacy</div>
-            <p>
-              Learn HTML, CSS, and basic JS. You don't need to be a developer —
-              you need to speak their language and understand what's feasible.
-            </p>
-            <span class="tag">Differentiator</span>
-          </div>
-          <div class="card">
-            <span class="card-icon">📈</span>
-            <div class="card-title">Product Thinking</div>
-            <p>
-              Study metrics, conversion funnels, A/B testing basics, and
-              business goals. Top designers connect design decisions to business
-              outcomes.
-            </p>
-            <span class="tag">Differentiator</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- TOP 1% BOX -->
-      <div class="elite-box">
-        <h3>What Actually Gets You to the Top 1%</h3>
-        <ul class="elite-list">
-          <li>You have a distinct, recognizable aesthetic taste</li>
-          <li>You write well — you can explain your decisions clearly</li>
-          <li>You obsess over the details that others ignore</li>
-          <li>You ship work publicly, consistently, for 12+ months</li>
-          <li>You study adjacent fields: psychology, copywriting, data</li>
-          <li>You get feedback from senior designers, not just friends</li>
-          <li>You redesign existing products better and show the diff</li>
-          <li>You understand business, not just craft</li>
-        </ul>
-      </div>
-
-      <!-- TOOLS SECTION -->
-      <div>
-        <span class="label">// Essential Toolkit</span>
-        <div class="tools-row">
-          <div class="tool-pill"><span class="dot">●</span>Figma</div>
-          <div class="tool-pill"><span class="dot">●</span>Framer</div>
-          <div class="tool-pill"><span class="dot">●</span>Webflow</div>
-          <div class="tool-pill"><span class="dot">●</span>Principle</div>
-          <div class="tool-pill"><span class="dot">●</span>Maze / Lyssna</div>
-          <div class="tool-pill"><span class="dot">●</span>FigJam</div>
-          <div class="tool-pill"><span class="dot">●</span>Notion</div>
-          <div class="tool-pill"><span class="dot">●</span>HTML + CSS</div>
-          <div class="tool-pill">
-            <span class="dot">●</span>Rive (animation)
-          </div>
-          <div class="tool-pill"><span class="dot">●</span>Spline (3D)</div>
-        </div>
-      </div>
-
-      <!-- SOCIAL SECTION DIVIDER -->
-      <div class="section-divider">
-        <span>Building Your Presence</span>
-      </div>
-
-      <!-- SOCIAL SECTION -->
-      <div class="social-section">
-        <h2>BUILD YOUR<br /><em>BRAND</em> FROM<br />DAY ONE.</h2>
-        <p class="social-intro">
-          Most designers wait until they're "good enough" to post. That's the
-          wrong move. Your growth is the content. Document the journey from the
-          start.
-        </p>
-
-        <div class="social-grid">
-          <div class="social-card">
-            <span class="social-num">01</span>
-            <div class="social-card-title">Pick One Platform First</div>
-            <p>
-              Go all-in on LinkedIn + Twitter/X or Instagram + LinkedIn.
-              LinkedIn is highest ROI for getting hired. Instagram/Behance for
-              visual credibility. Don't spread thin.
-            </p>
-          </div>
-          <div class="social-card">
-            <span class="social-num">02</span>
-            <div class="social-card-title">Document, Don't Curate</div>
-            <p>
-              Post your learning in real-time: "Here's a spacing mistake I just
-              fixed." "Here's what I learned about hierarchy today."
-              Authenticity outperforms polished portfolios for early growth.
-            </p>
-          </div>
-          <div class="social-card">
-            <span class="social-num">03</span>
-            <div class="social-card-title">Weekly Redesign Series</div>
-            <p>
-              Pick one app screen every week, redesign it, post a before/after
-              with your reasoning. This compounds massively — within 3 months
-              you'll have built a recognizable series.
-            </p>
-          </div>
-          <div class="social-card">
-            <span class="social-num">04</span>
-            <div class="social-card-title">Teach What You Learn</div>
-            <p>
-              Write short threads or carousels about design concepts: "5 things
-              I learned about font pairing this week." Teaching forces clarity
-              and positions you as a practitioner, not a student.
-            </p>
-          </div>
-          <div class="social-card">
-            <span class="social-num">05</span>
-            <div class="social-card-title">Comment Strategically</div>
-            <p>
-              Add genuine, thoughtful comments on posts by top designers — not
-              "great work!" but actual observations. This is how you get on
-              radar before your portfolio is ready.
-            </p>
-          </div>
-          <div class="social-card">
-            <span class="social-num">06</span>
-            <div class="social-card-title">Dribbble & Behance</div>
-            <p>
-              Post to Dribbble for community/exposure and Behance for detailed
-              case studies. Quality over quantity — 5 exceptional case studies
-              will outperform 50 mediocre shots.
-            </p>
-          </div>
-          <div class="social-card">
-            <span class="social-num">07</span>
-            <div class="social-card-title">Newsletter (Month 6+)</div>
-            <p>
-              Start a short biweekly newsletter about things you're discovering.
-              Email lists are owned audiences that compound. Substack is free.
-              Even 500 subscribers matters.
-            </p>
-          </div>
-          <div class="social-card">
-            <span class="social-num">08</span>
-            <div class="social-card-title">Consistency > Virality</div>
-            <p>
-              Post 3–4x per week for 6 months minimum. Most designers quit at
-              month 2. The ones who stay through the slow period are the ones
-              who eventually break through.
-            </p>
-          </div>
-        </div>
-      </div>
+      <div class="phases" id="phasesContainer"></div>
     </div>
 
-    <footer>UI/UX Mastery Roadmap — Built with intention</footer>
+    <script>
+      // Roadmap Data
+      const roadmapData = [
+        {
+          phase: 1,
+          title: "Foundation: Learn to See",
+          duration: "2 months",
+          topics: [
+            {
+              name: "Gestalt Principles",
+              description: "Proximity, continuation, closure, similarity",
+              tags: ["Fundamentals", "Theory"],
+            },
+            {
+              name: "Visual Hierarchy",
+              description: "What draws the eye first, second, third",
+              tags: ["Design", "Principles"],
+            },
+            {
+              name: "Contrast & Emphasis",
+              description: "Making elements stand out effectively",
+              tags: ["Design", "Visual"],
+            },
+            {
+              name: "White Space Mastery",
+              description: "Using space as a design element",
+              tags: ["Design", "Craft"],
+            },
+            {
+              name: "Typography Fundamentals",
+              description: "Font selection, pairing, hierarchy",
+              tags: ["Typography", "Core"],
+            },
+            {
+              name: "Type Scale Systems",
+              description: "Modular scales and consistent sizing",
+              tags: ["Typography", "Systems"],
+            },
+            {
+              name: "Color Theory Basics",
+              description: "HSL model, psychology, associations",
+              tags: ["Color", "Theory"],
+            },
+            {
+              name: "WCAG Accessibility",
+              description: "Contrast ratios and color compliance",
+              tags: ["Accessibility", "Standards"],
+            },
+            {
+              name: "8pt Grid System",
+              description: "Why grids matter and how to use them",
+              tags: ["Spacing", "Systems"],
+            },
+            {
+              name: "Spacing Scales",
+              description: "Creating consistent spacing systems",
+              tags: ["Spacing", "Systems"],
+            },
+          ],
+        },
+        {
+          phase: 2,
+          title: "Figma: Become Dangerous",
+          duration: "2 months",
+          topics: [
+            {
+              name: "Figma Fundamentals",
+              description: "Tools, navigation, basic workflows",
+              tags: ["Figma", "Tool"],
+            },
+            {
+              name: "Auto Layout Mastery",
+              description: "Responsive design without code",
+              tags: ["Figma", "Advanced"],
+            },
+            {
+              name: "Components & Variants",
+              description: "Building flexible component systems",
+              tags: ["Figma", "Systems"],
+            },
+            {
+              name: "Design Systems",
+              description: "Creating your own component library",
+              tags: ["Figma", "Systems"],
+            },
+            {
+              name: "Tokens & Variables",
+              description: "Centralized design token management",
+              tags: ["Figma", "Systems"],
+            },
+            {
+              name: "Figma Prototyping",
+              description: "Interactive prototypes and flows",
+              tags: ["Figma", "Interaction"],
+            },
+            {
+              name: "Redesign 10 Real Apps",
+              description: "Pick apps and improve screens",
+              tags: ["Practice", "Portfolio"],
+            },
+            {
+              name: "Speed & Efficiency",
+              description: "Keyboard shortcuts and productivity",
+              tags: ["Figma", "Craft"],
+            },
+            {
+              name: "Collaboration Features",
+              description: "Comments, version history, sharing",
+              tags: ["Figma", "Workflow"],
+            },
+          ],
+        },
+        {
+          phase: 3,
+          title: "UX: Design for Humans",
+          duration: "3 months",
+          topics: [
+            {
+              name: "User Research Basics",
+              description: "Interviews, surveys, synthesis",
+              tags: ["Research", "UX"],
+            },
+            {
+              name: "Interview Techniques",
+              description: "Asking good questions, avoiding bias",
+              tags: ["Research", "Skills"],
+            },
+            {
+              name: "Information Architecture",
+              description: "Sitemaps, card sorting, IA best practices",
+              tags: ["UX", "Structure"],
+            },
+            {
+              name: "User Flows & Task Flows",
+              description: "Mapping out user journeys",
+              tags: ["UX", "Flow"],
+            },
+            {
+              name: "Jobs-to-be-Done Framework",
+              description: "Understanding what users hire products to do",
+              tags: ["UX", "Theory"],
+            },
+            {
+              name: "Usability Testing",
+              description: "Running tests, collecting feedback",
+              tags: ["Testing", "UX"],
+            },
+            {
+              name: "Analyze Competitive Products",
+              description: "Studying what competitors do",
+              tags: ["Research", "Analysis"],
+            },
+            {
+              name: "Create Personas",
+              description: "Building user archetypes",
+              tags: ["UX", "Research"],
+            },
+            {
+              name: "Design First Thinking",
+              description: "UX before UI, functionality first",
+              tags: ["Mindset", "UX"],
+            },
+            {
+              name: "Accessibility Practices",
+              description: "Designing for everyone",
+              tags: ["Accessibility", "UX"],
+            },
+          ],
+        },
+        {
+          phase: 4,
+          title: "Build Real Portfolio Work",
+          duration: "4 months",
+          topics: [
+            {
+              name: "Case Study 1: Research",
+              description: "Interview users, understand problem",
+              tags: ["Portfolio", "Process"],
+            },
+            {
+              name: "Case Study 1: Design",
+              description: "Create solutions, iterate",
+              tags: ["Portfolio", "Design"],
+            },
+            {
+              name: "Case Study 1: Testing",
+              description: "Validate with users",
+              tags: ["Portfolio", "Testing"],
+            },
+            {
+              name: "Case Study 1: Document",
+              description: "Write complete case study",
+              tags: ["Portfolio", "Writing"],
+            },
+            {
+              name: "Case Study 2: Full Process",
+              description: "Repeat with second project",
+              tags: ["Portfolio", "Process"],
+            },
+            {
+              name: "Case Study 3: Real Client Work",
+              description: "Get a real freelance or volunteer project",
+              tags: ["Portfolio", "Real"],
+            },
+            {
+              name: "Create Design System",
+              description: "Document your design decisions",
+              tags: ["Systems", "Portfolio"],
+            },
+            {
+              name: "Personal Portfolio Site",
+              description: "Build your design portfolio website",
+              tags: ["Portfolio", "Code"],
+            },
+            {
+              name: "Photography & Mockups",
+              description: "High-quality project presentation",
+              tags: ["Portfolio", "Visual"],
+            },
+            {
+              name: "Hire a Designer Review",
+              description: "Get feedback from professionals",
+              tags: ["Feedback", "Growth"],
+            },
+          ],
+        },
+        {
+          phase: 5,
+          title: "Go Deep: Specialization",
+          duration: "5 months",
+          topics: [
+            {
+              name: "Choose Your Specialization",
+              description: "Motion, systems, strategy, or frontend",
+              tags: ["Planning"],
+            },
+            {
+              name: "Motion Design Foundations",
+              description: "Disney's 12 principles of animation",
+              tags: ["Motion", "Learning"],
+            },
+            {
+              name: "Learn Animation Tool",
+              description: "Principle, Framer, or Rive",
+              tags: ["Motion", "Tool"],
+            },
+            {
+              name: "Build 5 Microinteractions",
+              description: "Delightful small animations",
+              tags: ["Motion", "Build"],
+            },
+            {
+              name: "Advanced Design Systems",
+              description: "Multi-brand, dark modes, scaling",
+              tags: ["Systems", "Advanced"],
+            },
+            {
+              name: "Basic Front-End Literacy",
+              description: "HTML, CSS, JavaScript basics",
+              tags: ["Code", "Learning"],
+            },
+            {
+              name: "Understand Development",
+              description: "Speak fluent with developers",
+              tags: ["Skills", "Collaboration"],
+            },
+            {
+              name: "Product Thinking",
+              description: "Metrics, KPIs, business goals",
+              tags: ["Product", "Strategy"],
+            },
+            {
+              name: "Analytics & Data",
+              description: "Understanding user behavior data",
+              tags: ["Analytics", "Data"],
+            },
+            {
+              name: "Build 3 Advanced Projects",
+              description: "Showcase your specialization",
+              tags: ["Portfolio", "Build"],
+            },
+          ],
+        },
+        {
+          phase: 6,
+          title: "Build in Public",
+          duration: "12 months (ongoing)",
+          topics: [
+            {
+              name: "Choose Primary Platform",
+              description: "LinkedIn, Twitter, Instagram, or newsletter",
+              tags: ["Social", "Strategy"],
+            },
+            {
+              name: "Create Social Accounts",
+              description: "Set up profiles and bio",
+              tags: ["Social", "Branding"],
+            },
+            {
+              name: "Post Weekly Redesigns",
+              description: "Before/after with explanations",
+              tags: ["Content", "Social"],
+            },
+            {
+              name: "Write Learning Threads",
+              description: "Share what you're learning",
+              tags: ["Content", "Writing"],
+            },
+            {
+              name: "Document Process",
+              description: "Behind-the-scenes screenshots",
+              tags: ["Content", "Visual"],
+            },
+            {
+              name: "Engage with Community",
+              description: "Comment, reply, build relationships",
+              tags: ["Community", "Growth"],
+            },
+            {
+              name: "Post 52 Times in Year 1",
+              description: "1 post per week minimum",
+              tags: ["Consistency", "Social"],
+            },
+            {
+              name: "Build to 500 Followers",
+              description: "Month 3 target",
+              tags: ["Growth", "Milestone"],
+            },
+            {
+              name: "Build to 2000 Followers",
+              description: "Month 6 target",
+              tags: ["Growth", "Milestone"],
+            },
+            {
+              name: "Start Newsletter or Podcast",
+              description: "Owned audience (Month 6+)",
+              tags: ["Content", "Growth"],
+            },
+          ],
+        },
+        {
+          phase: 7,
+          title: "Top 1% Mindset",
+          duration: "12-18 months (ongoing)",
+          topics: [
+            {
+              name: "Develop Taste",
+              description: "Study great work obsessively",
+              tags: ["Mindset", "Craft"],
+            },
+            {
+              name: "Build Unique Aesthetic",
+              description: "Your recognizable style",
+              tags: ["Brand", "Craft"],
+            },
+            {
+              name: "Master Details",
+              description: "Obsess over pixels and interactions",
+              tags: ["Craft", "Excellence"],
+            },
+            {
+              name: "Write Clearly",
+              description: "Articulate your design decisions",
+              tags: ["Writing", "Communication"],
+            },
+            {
+              name: "Get Feedback",
+              description: "From senior designers, not just friends",
+              tags: ["Growth", "Feedback"],
+            },
+            {
+              name: "Study Psychology",
+              description: "Behavioral psychology, cognitive bias",
+              tags: ["Learning", "UX"],
+            },
+            {
+              name: "Learn Copywriting",
+              description: "Words matter as much as design",
+              tags: ["Learning", "Skills"],
+            },
+            {
+              name: "Understand Business",
+              description: "Connect design to outcomes",
+              tags: ["Product", "Strategy"],
+            },
+            {
+              name: "Consistency Over Perfection",
+              description: "Ship regularly, iterate",
+              tags: ["Mindset", "Process"],
+            },
+            {
+              name: "Mentor Others",
+              description: "Teaching reinforces mastery",
+              tags: ["Leadership", "Growth"],
+            },
+          ],
+        },
+      ];
+
+      // Initialize
+      function init() {
+        renderPhases();
+        updateProgress();
+      }
+
+      function renderPhases() {
+        const container = document.getElementById("phasesContainer");
+        const totalTopics = roadmapData.reduce(
+          (sum, phase) => sum + phase.topics.length,
+          0,
+        );
+        document.getElementById("total").textContent = totalTopics;
+
+        container.innerHTML = roadmapData
+          .map(
+            (phase, index) => `
+                <div class="phase ${getPhaseState(phase.phase)}" data-phase="${phase.phase}">
+                    <div class="phase-header" onclick="togglePhase(${phase.phase})">
+                        <div class="phase-title-wrapper">
+                            <span class="phase-label">PHASE ${String(phase.phase).padStart(2, "0")}</span>
+                            <span class="phase-name">${phase.title}</span>
+                        </div>
+                        <div class="phase-stats">
+                            <div class="phase-stat done">
+                                <span>✓</span>
+                                <span id="done-${phase.phase}">0</span>
+                            </div>
+                            <div class="phase-stat in-progress">
+                                <span>◐</span>
+                                <span id="progress-${phase.phase}">0</span>
+                            </div>
+                            <div class="phase-stat todo">
+                                <span>○</span>
+                                <span id="todo-${phase.phase}">0</span>
+                            </div>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="phase-content">
+                        <div class="topics-grid">
+                            ${phase.topics
+                              .map((topic, topicIndex) => {
+                                const status = getTopicStatus(
+                                  phase.phase,
+                                  topicIndex,
+                                );
+                                return `
+                                    <div class="topic-card" onclick="cycleStatus(${phase.phase}, ${topicIndex})">
+                                        <div class="topic-header">
+                                            <div class="topic-icon">${getStatusIcon(status)}</div>
+                                            <span class="topic-name">${topic.name}</span>
+                                            <span class="status-badge ${status}">${status}</span>
+                                        </div>
+                                        <div class="topic-description">${topic.description}</div>
+                                        <div class="topic-tags">
+                                            ${topic.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
+                                        </div>
+                                    </div>
+                                `;
+                              })
+                              .join("")}
+                        </div>
+                    </div>
+                </div>
+            `,
+          )
+          .join("");
+
+        // Update phase stats
+        roadmapData.forEach((phase) => {
+          let done = 0,
+            progress = 0,
+            todo = 0;
+          phase.topics.forEach((_, index) => {
+            const status = getTopicStatus(phase.phase, index);
+            if (status === "done") done++;
+            else if (status === "in-progress") progress++;
+            else todo++;
+          });
+          document.getElementById(`done-${phase.phase}`).textContent = done;
+          document.getElementById(`progress-${phase.phase}`).textContent =
+            progress;
+          document.getElementById(`todo-${phase.phase}`).textContent = todo;
+        });
+      }
+
+      function getPhaseState(phase) {
+        const state = localStorage.getItem(`phase-${phase}-collapsed`);
+        return state === "true" ? "collapsed" : "";
+      }
+
+      function togglePhase(phase) {
+        const isCollapsed =
+          localStorage.getItem(`phase-${phase}-collapsed`) === "true";
+        localStorage.setItem(`phase-${phase}-collapsed`, !isCollapsed);
+        renderPhases();
+      }
+
+      function getTopicStatus(phase, topicIndex) {
+        const key = `topic-${phase}-${topicIndex}`;
+        return localStorage.getItem(key) || "todo";
+      }
+
+      function cycleStatus(phase, topicIndex) {
+        const key = `topic-${phase}-${topicIndex}`;
+        const current = localStorage.getItem(key) || "todo";
+        const nextStatus =
+          current === "todo"
+            ? "in-progress"
+            : current === "in-progress"
+              ? "done"
+              : "todo";
+        localStorage.setItem(key, nextStatus);
+        updateProgress();
+        renderPhases();
+      }
+
+      function getStatusIcon(status) {
+        switch (status) {
+          case "done":
+            return "✓";
+          case "in-progress":
+            return "◐";
+          default:
+            return "○";
+        }
+      }
+
+      function updateProgress() {
+        let completed = 0;
+        let total = 0;
+
+        roadmapData.forEach((phase) => {
+          phase.topics.forEach((_, index) => {
+            total++;
+            if (getTopicStatus(phase.phase, index) === "done") {
+              completed++;
+            }
+          });
+        });
+
+        const percentage = Math.round((completed / total) * 100);
+        document.getElementById("completed").textContent = completed;
+        document.getElementById("percentage").textContent = percentage;
+        document.getElementById("progressBar").style.width = percentage + "%";
+      }
+
+      function resetProgress() {
+        if (confirm("Are you sure? This will reset all progress.")) {
+          localStorage.clear();
+          renderPhases();
+          updateProgress();
+        }
+      }
+
+      function expandAll() {
+        roadmapData.forEach((phase) => {
+          localStorage.removeItem(`phase-${phase.phase}-collapsed`);
+        });
+        renderPhases();
+      }
+
+      function collapseAll() {
+        roadmapData.forEach((phase) => {
+          localStorage.setItem(`phase-${phase.phase}-collapsed`, "true");
+        });
+        renderPhases();
+      }
+
+      // Initialize on load
+      window.addEventListener("load", init);
+    </script>
   </body>
 </html>
